@@ -1,0 +1,50 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Books</h1>
+      <p class="muted">Manage your book collection.</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__value">{{ books().length }}</span>
+        <span class="stat__label">Books</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ totalValue() | currency: 'LKR' : 'Rs. ' }}</span>
+        <span class="stat__label">Total value</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="layout__form">
+      <app-book-form
+        [book]="selectedBook()"
+        [saving]="saving()"
+        (save)="onSave($event)"
+        (cancelEdit)="onCancelEdit()"
+      />
+    </aside>
+
+    <div class="card layout__list">
+      <div class="toolbar">
+        <input
+          type="search"
+          placeholder="Search by title, author or ISBN…"
+          aria-label="Search books"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+        <button type="button" class="btn btn--ghost" (click)="loadBooks()" [disabled]="loading()">↻ Refresh</button>
+      </div>
+
+      <app-book-list
+        [books]="filteredBooks()"
+        [loading]="loading()"
+        [selectedId]="selectedBook()?.id ?? null"
+        (edit)="onEdit($event)"
+        (remove)="onDelete($event)"
+      />
+    </div>
+  </div>
+</section>
