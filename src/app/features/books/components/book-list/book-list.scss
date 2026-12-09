@@ -1,0 +1,68 @@
+:host { display: block; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr {
+  transition: background 0.15s;
+
+  &:hover { background: var(--surface-hover); }
+  &.selected { background: var(--primary-soft); }
+  &:last-child td { border-bottom: none; }
+}
+
+.title { font-weight: 600; }
+.author { min-width: 150px; }
+
+.desc {
+  max-width: 280px;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.isbn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.price { white-space: nowrap; font-weight: 600; }
+.num { text-align: right; }
+
+.row-actions {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.state {
+  text-align: center;
+  padding: 3rem 1rem;
+
+  p { margin: 0.25rem 0; }
+}
+
+.state__icon { font-size: 2.5rem; margin-bottom: 0.5rem; }

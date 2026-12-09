@@ -1,0 +1,47 @@
+@if (loading()) {
+  <div class="state">
+    <span class="spinner spinner--dark"></span>
+    <p class="muted">Loading books…</p>
+  </div>
+} @else if (books().length === 0) {
+  <div class="state">
+    <div class="state__icon">📚</div>
+    <p><strong>No books found</strong></p>
+    <p class="muted">Add your first book using the form.</p>
+  </div>
+} @else {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th class="num">Price</th>
+          <th class="num">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (book of books(); track book.id) {
+          <tr [class.selected]="book.id === selectedId()">
+            <td>
+              <div class="title">{{ book.title }}</div>
+              @if (book.description) {
+                <div class="desc" [title]="book.description">{{ book.description }}</div>
+              }
+            </td>
+            <td class="author">{{ book.author }}</td>
+            <td class="isbn">{{ book.isbn }}</td>
+            <td class="num price">{{ book.price | currency: 'LKR' : 'Rs. ' }}</td>
+            <td class="num">
+              <div class="row-actions">
+                <button type="button" class="icon-btn" title="Edit" aria-label="Edit book" (click)="edit.emit(book)">✏️</button>
+                <button type="button" class="icon-btn icon-btn--danger" title="Delete" aria-label="Delete book" (click)="remove.emit(book)">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
