@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal,ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ToastStack } from './shared/components/toast-stack/toast-stack';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet,ToastStack],
   selector: 'app-root',
-  styleUrl: './app.css',
+  styleUrl: './app.scss',
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class App {
-  protected readonly title = signal('book_manager');
-}
+export class App {}
