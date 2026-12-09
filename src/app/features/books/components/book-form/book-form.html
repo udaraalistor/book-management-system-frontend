@@ -1,0 +1,58 @@
+<form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <header class="card__header">
+    <h2>{{ book() ? 'Edit book' : 'Add a new book' }}</h2>
+    <p class="muted">{{ book() ? 'Update the details and save.' : 'Fill in the details below.' }}</p>
+  </header>
+
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" type="text" formControlName="title" placeholder="e.g. Clean Code" [class.invalid]="isInvalid('title')" />
+    @if (isInvalid('title')) {
+      <small class="error">Title is required (max 150 characters).</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="author">Author</label>
+    <input id="author" type="text" formControlName="author" placeholder="e.g. Robert C. Martin" [class.invalid]="isInvalid('author')" />
+    @if (isInvalid('author')) {
+      <small class="error">Author is required (max 150 characters).</small>
+    }
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="isbn">ISBN</label>
+      <input id="isbn" type="text" formControlName="isbn" placeholder="9780132350884" [class.invalid]="isInvalid('isbn')" />
+      @if (isInvalid('isbn')) {
+        <small class="error">Enter a valid 10 or 13 digit ISBN.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="price">Price (LKR)</label>
+      <input id="price" type="number" min="0" step="0.01" formControlName="price" [class.invalid]="isInvalid('price')" />
+      @if (isInvalid('price')) {
+        <small class="error">Price must be 0 or more.</small>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="description">Description <span class="optional">(optional)</span></label>
+    <textarea id="description" rows="3" formControlName="description" placeholder="A short summary of the book" [class.invalid]="isInvalid('description')"></textarea>
+    @if (isInvalid('description')) {
+      <small class="error">Max 500 characters.</small>
+    }
+  </div>
+
+  <div class="actions">
+    @if (book()) {
+      <button type="button" class="btn btn--ghost" (click)="cancelEdit.emit()">Cancel</button>
+    }
+    <button type="submit" class="btn btn--primary" [disabled]="saving()">
+      @if (saving()) { <span class="spinner"></span> }
+      {{ book() ? 'Save changes' : 'Add book' }}
+    </button>
+  </div>
+</form>
